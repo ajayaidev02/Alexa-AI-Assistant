@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexa AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-microphone-alt"></i> Alexa AI Assistant</h1>
+                <p class="subtitle">Your Voice-Powered Virtual Assistant</p>
+            </div>
+            <div class="header-actions">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Ready</span>
+                </div>
+                <button class="btn-menu" id="menuBtn" title="Menu">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Menu Dropdown -->
+        <div class="menu-dropdown" id="menuDropdown">
+            <button class="menu-item" id="clearBtn">
+                <i class="fas fa-trash"></i> Clear Chat
+            </button>
+            <button class="menu-item" id="settingsBtn">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+            <button class="menu-item" id="helpBtn">
+                <i class="fas fa-question-circle"></i> Help
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Display -->
+            <section class="chat-section">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message alexa-message">
+                            <div class="message-content">
+                                <p>Hello! I'm Alexa. How can I help you today?</p>
+                                <small>Try: "Play a song", "What time is it?", "Tell me a joke"</small>
+                            </div>
+                            <span class="message-time">Now</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <!-- Voice Input -->
+                <div class="voice-control">
+                    <button class="btn-voice" id="voiceBtn" title="Click to start voice input">
+                        <i class="fas fa-microphone"></i>
+                        <span>Voice Input</span>
+                    </button>
+                    <p class="voice-status" id="voiceStatus"></p>
+                </div>
+
+                <!-- Text Input -->
+                <div class="text-input-group">
+                    <input 
+                        type="text" 
+                        id="commandInput" 
+                        class="input-field" 
+                        placeholder="Type a command or question..."
+                        autocomplete="off"
+                    >
+                    <button class="btn-send" id="sendBtn" title="Send command">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quick Commands -->
+            <section class="quick-commands">
+                <h3>Quick Commands</h3>
+                <div class="commands-grid">
+                    <button class="quick-cmd" data-command="play music">
+                        <i class="fas fa-music"></i> Play Music
+                    </button>
+                    <button class="quick-cmd" data-command="what time is it">
+                        <i class="fas fa-clock"></i> Time
+                    </button>
+                    <button class="quick-cmd" data-command="tell me a joke">
+                        <i class="fas fa-laugh"></i> Joke
+                    </button>
+                    <button class="quick-cmd" data-command="who is albert einstein">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎤 Powered by Speech Recognition | Built with Flask & Web Technology</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
